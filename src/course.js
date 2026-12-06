@@ -189,7 +189,8 @@
 
   /* ---------- the throw: flick class -> release, and the aim solver ---------- */
   const RELEASE_H = 1.0, CHAIN_Z = 1.08;
-  const BANK = { 3: -26, 2: -16, 1: -8, 0: 0, '-1': 8, '-2': 16, '-3': 26 };
+  // release tilt per step (degrees). Dec 2026: softened from 8 / 16 / 26 to match the v1.7 physics, which bends lines more
+  const BANK = { 3: -22, 2: -13, 1: -6, 0: 0, '-1': 6, '-2': 13, '-3': 22 };
   function mphFor(d) { return d <= 12 ? 11 + 0.95 * d : 22.4 + 0.45 * (d - 12); }   // putts: a firm-but-dying pace, so a miss ends a few feet past, not across the room
   function baseParams(disc, cls) {
     return { disc: { speed: disc.speed, glide: disc.glide, turn: disc.turn, fade: disc.fade }, hand: 'RHBH', spin: 900,

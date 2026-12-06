@@ -694,7 +694,7 @@
       holeAwards: G.holeAwards, holeScore: G.holeScore, jackpot: G.jackpot, results: G.results.slice(), logLen: G.holeLog.length, target: Object.assign({}, G.target), hyz: G.hyz, nose: G.nose, power: G.power, disc: G.disc };
     G.state = 'busy';
     var c = a.read, p = Object.assign({}, solved()), o = origin();
-    var dev = a.chord - classCenter(c), aimErr = clamp(-dev * 0.3, -4, 4);
+    var dev = a.chord - classCenter(c), aimErr = clamp(-dev * 0.2, -2.5, 2.5);   // a slightly crooked flick pulls the line a little
     p.hyzer = clamp((C.BANK[G.hyz] || 0) + (C.BANK[c] || 0) * 0.6, -34, 34);
     G.peaks.push(a.peak); if (G.peaks.length > 15) G.peaks.shift();
     var sorted = G.peaks.slice().sort(function (x, y) { return x - y; }), spErr = touchFor(a.snap) - 1;
